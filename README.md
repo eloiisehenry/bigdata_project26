@@ -5,7 +5,7 @@
 - SAYAH Saïfeddine
 
 ## Prerequisites
-- Onyxia account; service **vscode-pyspark** (limits `cpu: 4000m`, `memory: 4000Mi`). The service provides Spark 3.5 with `hadoop-aws`, the `aws` CLI and the S3 credentials (`AWS_*` variables).
+- Onyxia account; service **vscode-pyspark** (limits `cpu: 4000m`, `memory: 4000Mi`). The service provides Spark 4.3 (local mode) with `hadoop-aws`, the `aws` CLI and the S3 credentials (`AWS_*` variables).
 - Personal bucket `user-<onyxia_id>` (opened once from the Onyxia "My files" page).
 - Python packages: `pip install -r src/requirements.txt` (pyspark, duckdb).
 
