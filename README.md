@@ -32,4 +32,19 @@ Bucket `user-<onyxia_id>`, prefix `co2-decoupling/`:
 - gold: `gold/country_year/` (Parquet partitioned by `region`), `gold/decoupling_2000_2019/` (Parquet), `gold/decoupling_2000_2019_csv/`
 
 ## Reproduction
-TODO
+In a terminal of the vscode-pyspark service:
+```bash
+git clone https://github.com/eloiisehenry/bigdata_project26.git && cd bigdata_project26
+pip install -r src/requirements.txt
+export BUCKET=user-<onyxia_id>          # PREFIX defaults to co2-decoupling
+bash src/run_all.sh                     # ingest -> Spark silver+gold -> DuckDB verification; logs in logs/
+```
+Step by step (same result):
+```bash
+bash src/01_ingest_raw.sh                                                    # 1. raw files -> S3
+python src/pipeline_spark.py --root s3a://$BUCKET/co2-decoupling --stage silver  # 2. cleaning -> silver
+python src/pipeline_spark.py --root s3a://$BUCKET/co2-decoupling --stage gold    # 3. indicators -> gold
+python src/verify_duckdb.py  --root s3://$BUCKET/co2-decoupling                 # 4. independent check, prints VERIFICATION OK
+```
+Restart: every write uses `overwrite` mode, so any step can be re-run alone after a failure; a stage only depends on the previous layer on S3.
+If the S3 credentials have expired (`ExpiredToken`), restart the Onyxia service or refresh the token on the "My account" page.
