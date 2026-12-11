@@ -159,6 +159,9 @@ def stage_silver(spark, root):
     gdp.write.mode("overwrite").parquet(f"{out}/gdp")
     pop.write.mode("overwrite").parquet(f"{out}/population")
     co2.write.mode("overwrite").parquet(f"{out}/co2")
+    spark.createDataFrame([(json.dumps(dq, indent=1),)], ["dq_json"]).coalesce(1).write.mode("overwrite").text(
+        f"{out}/_dq_report"
+    )
     print(json.dumps(dq, indent=1))
     return dq
 
