@@ -1,0 +1,5 @@
+[Stage 0:>                                                          (0 + 1) / 1]                                                                                [Stage 1:>                                                          (0 + 1) / 1]                                                                                CSV co2 raw, inferSchema=True, sum(Total)               median 0.995s  (n=5)
+CSV co2 raw, all strings + cast, sum(Total)             median 0.663s  (n=5)
+Parquet co2 silver, sum(total_ktc)                      median 0.507s  (n=5)
+gold country_year partitioned by region, filter Europe  median 0.460s  (n=5)
+gold country_year, full count                           median 0.502s  (n=5)

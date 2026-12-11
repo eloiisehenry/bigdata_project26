@@ -1,0 +1,28 @@
+== sizes (bytes) and sha256
+ 969077 ./co2_by_nation.csv
+ 134009 ./country_codes.csv
+    803 ./country_name_map.csv
+ 581509 ./gdp.csv
+ 561541 ./population.csv
+2246939 total
+1e986299d1f7e98b226281e54fa797bf2a97597799e294a0f717e07180119caf  ./co2_by_nation.csv
+d1b2dfc28f56edcd44a7de61fcd4e5453a784e127155fe07f4641c0d036ae4bf  ./country_codes.csv
+bc050cf2c3d8641ae34398502d913f526e76c6e2a1c18a7947bebacc720dee26  ./country_name_map.csv
+163b0b60d993566b2ab6266e527c0f66d9215660de457d1794c06d0e9fae1c61  ./gdp.csv
+6d7c008acfdb28e920e268b10a15e64839d4308c3e24d767e84635e5a5e895f6  ./population.csv
+Completed 567.9 KiB/567.9 KiB (4.2 MiB/s) with 1 file(s) remainingupload: ../../../../tmp/tmp.0u5wGEXCq4/gdp.csv to s3://user-s-sayah-ece/co2-decoupling/raw/worldbank/gdp.csv
+Completed 548.4 KiB/548.4 KiB (4.7 MiB/s) with 1 file(s) remainingupload: ../../../../tmp/tmp.0u5wGEXCq4/population.csv to s3://user-s-sayah-ece/co2-decoupling/raw/worldbank/population.csv
+Completed 946.4 KiB/946.4 KiB (6.2 MiB/s) with 1 file(s) remainingupload: ../../../../tmp/tmp.0u5wGEXCq4/co2_by_nation.csv to s3://user-s-sayah-ece/co2-decoupling/raw/cdiac/co2_by_nation.csv
+Completed 130.9 KiB/130.9 KiB (1.5 MiB/s) with 1 file(s) remainingupload: ../../../../tmp/tmp.0u5wGEXCq4/country_codes.csv to s3://user-s-sayah-ece/co2-decoupling/raw/ref/country_codes.csv
+Completed 803 Bytes/803 Bytes (8.9 KiB/s) with 1 file(s) remainingupload: ../../../../tmp/tmp.0u5wGEXCq4/country_name_map.csv to s3://user-s-sayah-ece/co2-decoupling/raw/ref/country_name_map.csv
+Completed 420 Bytes/420 Bytes (7.5 KiB/s) with 1 file(s) remainingupload: ../../../../tmp/tmp.0u5wGEXCq4/checksums.sha256 to s3://user-s-sayah-ece/co2-decoupling/raw/checksums.sha256
+== raw layer on S3 (2026-12-11T19:25:54+00:00)
+2026-12-11 19:25:48  946.4 KiB co2-decoupling/raw/cdiac/co2_by_nation.csv
+2026-12-11 19:25:54  420 Bytes co2-decoupling/raw/checksums.sha256
+2026-12-11 19:25:50  130.9 KiB co2-decoupling/raw/ref/country_codes.csv
+2026-12-11 19:25:52  803 Bytes co2-decoupling/raw/ref/country_name_map.csv
+2026-12-11 19:25:45  567.9 KiB co2-decoupling/raw/worldbank/gdp.csv
+2026-12-11 19:25:47  548.4 KiB co2-decoupling/raw/worldbank/population.csv
+
+Total Objects: 6
+   Total Size: 2.1 MiB

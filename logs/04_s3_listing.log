@@ -1,0 +1,30 @@
+2026-12-11 19:26:52    0 Bytes co2-decoupling/gold/country_year/_SUCCESS
+2026-12-11 19:26:51  102.6 KiB co2-decoupling/gold/country_year/region=Africa/part-00000-a00fea15-89ce-4092-b639-184e3a8338f4.c000.snappy.parquet
+2026-12-11 19:26:52   81.1 KiB co2-decoupling/gold/country_year/region=Americas/part-00000-a00fea15-89ce-4092-b639-184e3a8338f4.c000.snappy.parquet
+2026-12-11 19:26:52   86.1 KiB co2-decoupling/gold/country_year/region=Asia/part-00000-a00fea15-89ce-4092-b639-184e3a8338f4.c000.snappy.parquet
+2026-12-11 19:26:52   70.4 KiB co2-decoupling/gold/country_year/region=Europe/part-00000-a00fea15-89ce-4092-b639-184e3a8338f4.c000.snappy.parquet
+2026-12-11 19:26:52   28.8 KiB co2-decoupling/gold/country_year/region=Oceania/part-00000-a00fea15-89ce-4092-b639-184e3a8338f4.c000.snappy.parquet
+2026-12-11 19:26:55    0 Bytes co2-decoupling/gold/decoupling_2000_2019/_SUCCESS
+2026-12-11 19:26:55   10.6 KiB co2-decoupling/gold/decoupling_2000_2019/part-00000-612b5733-c99a-4837-ad5d-ba064d092b87-c000.snappy.parquet
+2026-12-11 19:26:58    0 Bytes co2-decoupling/gold/decoupling_2000_2019_csv/_SUCCESS
+2026-12-11 19:26:58   13.1 KiB co2-decoupling/gold/decoupling_2000_2019_csv/part-00000-0e9d7cc1-65a1-467d-95bc-d4b5fd46acdc-c000.csv
+2026-12-11 19:25:48  946.4 KiB co2-decoupling/raw/cdiac/co2_by_nation.csv
+2026-12-11 19:25:54  420 Bytes co2-decoupling/raw/checksums.sha256
+2026-12-11 19:25:50  130.9 KiB co2-decoupling/raw/ref/country_codes.csv
+2026-12-11 19:25:52  803 Bytes co2-decoupling/raw/ref/country_name_map.csv
+2026-12-11 19:25:45  567.9 KiB co2-decoupling/raw/worldbank/gdp.csv
+2026-12-11 19:25:47  548.4 KiB co2-decoupling/raw/worldbank/population.csv
+2026-12-11 19:26:48    0 Bytes co2-decoupling/silver/_dq_report/_SUCCESS
+2026-12-11 19:26:47    1.5 KiB co2-decoupling/silver/_dq_report/part-00000-f3c2bf37-f9cd-44ed-bd9b-9b587e572da5-c000.txt
+2026-12-11 19:26:46    0 Bytes co2-decoupling/silver/co2/_SUCCESS
+2026-12-11 19:26:46  148.0 KiB co2-decoupling/silver/co2/part-00000-680022fa-64ca-465e-b623-5be5743a6f36-c000.snappy.parquet
+2026-12-11 19:26:41    0 Bytes co2-decoupling/silver/countries/_SUCCESS
+2026-12-11 19:26:40    5.4 KiB co2-decoupling/silver/countries/part-00000-9210e9e7-a714-4b08-afa9-23afc85aa972-c000.snappy.parquet
+2026-12-11 19:26:41    1.3 KiB co2-decoupling/silver/countries/part-00004-9210e9e7-a714-4b08-afa9-23afc85aa972-c000.snappy.parquet
+2026-12-11 19:26:43    0 Bytes co2-decoupling/silver/gdp/_SUCCESS
+2026-12-11 19:26:42   95.9 KiB co2-decoupling/silver/gdp/part-00000-21a95088-6ece-4c8e-81bc-bbb591540757-c000.snappy.parquet
+2026-12-11 19:26:44    0 Bytes co2-decoupling/silver/population/_SUCCESS
+2026-12-11 19:26:44   83.1 KiB co2-decoupling/silver/population/part-00000-c686d3b7-f8d6-4e0f-a417-da31e490d0d5-c000.snappy.parquet
+
+Total Objects: 27
+   Total Size: 2.9 MiB

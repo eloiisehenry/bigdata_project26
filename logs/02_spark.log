@@ -1,0 +1,92 @@
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+/opt/spark/python/pyspark/testing/utils.py:127: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.
+  require_minimum_pandas_version()
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+[Stage 0:>                                                          (0 + 1) / 1]                                                                                [Stage 16:===========>                                              (1 + 4) / 5]                                                                                [Stage 125:>                                                        (0 + 1) / 1][Stage 125:>                (0 + 1) / 1][Stage 126:==========>      (3 + 2) / 5]                                                                                [Stage 190:==================================>                      (3 + 2) / 5]                                                                                [Stage 196:>                                                        (0 + 1) / 1]                                                                                [Stage 202:>                                                        (0 + 1) / 1]                                                                                [Stage 212:>                                                        (0 + 1) / 1]                                                                                [Stage 221:>                                                        (0 + 1) / 1]                                                                                {
+ "countries_raw_rows": 249,
+ "countries_without_iso3": 0,
+ "gdp_raw_rows": 14811,
+ "gdp_null_or_unparsable": 0,
+ "gdp_aggregate_rows_removed": 3072,
+ "gdp_non_positive_removed": 0,
+ "gdp_duplicates_removed": 0,
+ "gdp_silver_rows": 11739,
+ "population_raw_rows": 17460,
+ "population_null_or_unparsable": 0,
+ "population_aggregate_rows_removed": 3234,
+ "population_non_positive_removed": 0,
+ "population_duplicates_removed": 0,
+ "population_silver_rows": 14226,
+ "co2_raw_rows": 18769,
+ "co2_raw_distinct_names": 259,
+ "co2_rows_null_per_capita": 5524,
+ "co2_rows_null_gas_flaring": 16093,
+ "co2_null_total": 0,
+ "co2_rows_unmatched": 1080,
+ "co2_names_unmatched": [
+  "ANTARCTIC FISHERIES",
+  "CZECHOSLOVAKIA",
+  "DEMOCRATIC REPUBLIC OF VIETNAM",
+  "EAST & WEST PAKISTAN",
+  "FEDERATION OF MALAYA-SINGAPORE",
+  "FORMER DEMOCRATIC YEMEN",
+  "FORMER GERMAN DEMOCRATIC REPUBLIC",
+  "FORMER PANAMA CANAL ZONE",
+  "FORMER YEMEN",
+  "FRENCH EQUATORIAL AFRICA",
+  "FRENCH INDO-CHINA",
+  "FRENCH WEST AFRICA",
+  "KUWAITI OIL FIRES",
+  "LEEWARD ISLANDS",
+  "NETHERLAND ANTILLES",
+  "NETHERLAND ANTILLES AND ARUBA",
+  "PACIFIC ISLANDS (PALAU)",
+  "PENINSULAR MALAYSIA",
+  "REPUBLIC OF SOUTH VIETNAM",
+  "RHODESIA-NYASALAND",
+  "RWANDA-URUNDI",
+  "RYUKYU ISLANDS",
+  "SABAH",
+  "SARAWAK",
+  "ST. KITTS-NEVIS-ANGUILLA",
+  "TANGANYIKA",
+  "UNITED KOREA",
+  "USSR",
+  "YUGOSLAVIA (FORMER SOCIALIST FEDERAL REPUBLIC)",
+  "YUGOSLAVIA (MONTENEGRO & SERBIA)",
+  "ZANZIBAR"
+ ],
+ "co2_names_matched_manually": 16,
+ "co2_rows_merged_same_iso_year": 2,
+ "co2_silver_rows": 17687
+}
+[timing] silver 42.1s
+Countries analysed: 193
++-------------------+-----+
+|             status|count|
++-------------------+-----+
+|absolute_decoupling|   47|
+|            coupled|    7|
+|        gdp_decline|    1|
+|relative_decoupling|  138|
++-------------------+-----+
+
+Absolute decoupling among the 30 largest emitters (end period):
++----+-------+--------+--------------+--------------+-----------------+----------+-------------------+------------+
+|iso3|name   |region  |gdp_change_pct|co2_change_pct|co2_pc_change_pct|co2_end_mt|status             |rank_co2_cut|
++----+-------+--------+--------------+--------------+-----------------+----------+-------------------+------------+
+|UKR |Ukraine|Europe  |243.19        |-38.14        |-32.78           |197.872   |absolute_decoupling|3           |
+|GBR |UK     |Europe  |65.52         |-33.81        |-40.96           |356.343   |absolute_decoupling|5           |
+|ITA |Italy  |Europe  |69.0          |-29.52        |-32.9            |315.035   |absolute_decoupling|9           |
+|DEU |Germany|Europe  |95.18         |-16.96        |-17.5            |693.638   |absolute_decoupling|20          |
+|FRA |France |Europe  |91.61         |-15.57        |-22.85           |314.095   |absolute_decoupling|22          |
+|ESP |Spain  |Europe  |114.84        |-13.03        |-23.94           |258.256   |absolute_decoupling|29          |
+|USA |US     |Americas|94.6          |-10.88        |-22.69           |5026.368  |absolute_decoupling|33          |
+|JPN |Japan  |Asia    |12.47         |-8.89         |-8.65            |1119.585  |absolute_decoupling|36          |
++----+-------+--------+--------------+--------------+-----------------+----------+-------------------+------------+
+
+[timing] gold 13.7s
+[timing] total 55.8s  spark=4.3.0
