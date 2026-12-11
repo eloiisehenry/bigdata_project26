@@ -1,0 +1,6 @@
+local_bucket/
+logs/*.tmp
+__pycache__/
+spark-warehouse/
+metastore_db/
+derby.log
