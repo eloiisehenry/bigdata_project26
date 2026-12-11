@@ -26,6 +26,17 @@ END_YEARS = (2017, 2018, 2019)  # 2020 excluded on purpose: COVID shock
 
 def build_spark(root: str) -> SparkSession:
     b = SparkSession.builder.appName("co2-gdp-decoupling")
+    # Onyxia vscode-pyspark defaults to Kubernetes executors; the namespace quota rejects them
+    # without limits.cpu. Local mode by default, PIPELINE_SPARK_MODE=k8s to use executor pods.
+    if os.environ.get("PIPELINE_SPARK_MODE", "local") == "local":
+        b = b.master("local[*]")
+    else:
+        b = (
+            b.config("spark.executor.instances", "2")
+            .config("spark.kubernetes.executor.request.cores", "500m")
+            .config("spark.kubernetes.executor.limit.cores", "1")
+            .config("spark.executor.memory", "1g")
+        )
     if root.startswith("s3a://"):
         b = (
             b.config("spark.hadoop.fs.s3a.endpoint", f"https://{os.environ['AWS_S3_ENDPOINT']}")
