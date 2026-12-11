@@ -172,10 +172,77 @@ def stage_silver(spark, root):
     return dq
 
 
+def stage_gold(spark, root):
+    s = f"{root}/silver"
+    countries = spark.read.parquet(f"{s}/countries")
+    gdp = spark.read.parquet(f"{s}/gdp")
+    pop = spark.read.parquet(f"{s}/population")
+    co2 = spark.read.parquet(f"{s}/co2").select("iso3", "year", "co2_mt")
+
+    panel = (
+        co2.join(gdp, ["iso3", "year"], "inner")
+        .join(pop, ["iso3", "year"], "inner")
+        .join(countries, "iso3", "inner")
+        .withColumn("co2_t_per_capita", F.col("co2_mt") * 1e6 / F.col("population"))
+        .withColumn("kg_co2_per_usd", F.col("co2_mt") * 1e9 / F.col("gdp_usd"))
+    )
+    panel.write.mode("overwrite").partitionBy("region").parquet(f"{root}/gold/country_year")
+
+    def period(df, years, suffix):
+        return (
+            df.where(F.col("year").isin(list(years)))
+            .groupBy("iso3")
+            .agg(
+                F.count("*").alias(f"n_{suffix}"),
+                F.avg("gdp_usd").alias(f"gdp_{suffix}"),
+                F.avg("co2_mt").alias(f"co2_{suffix}"),
+                F.avg("population").alias(f"pop_{suffix}"),
+            )
+            .where(F.col(f"n_{suffix}") == len(years))  # complete periods only
+        )
+
+    base = period(panel, BASE_YEARS, "base")
+    end = period(panel, END_YEARS, "end")
+    res = (
+        base.join(end, "iso3")
+        .join(countries, "iso3")
+        .withColumn("gdp_change_pct", F.round((F.col("gdp_end") / F.col("gdp_base") - 1) * 100, 2))
+        .withColumn("co2_change_pct", F.round((F.col("co2_end") / F.col("co2_base") - 1) * 100, 2))
+        .withColumn(
+            "co2_pc_change_pct",
+            F.round(((F.col("co2_end") / F.col("pop_end")) / (F.col("co2_base") / F.col("pop_base")) - 1) * 100, 2),
+        )
+        .withColumn("co2_end_mt", F.round("co2_end", 3))
+        .withColumn(
+            "status",
+            F.when((F.col("gdp_change_pct") > 0) & (F.col("co2_change_pct") < 0), "absolute_decoupling")
+            .when((F.col("gdp_change_pct") > 0) & (F.col("co2_change_pct") < F.col("gdp_change_pct")), "relative_decoupling")
+            .when(F.col("gdp_change_pct") > 0, "coupled")
+            .otherwise("gdp_decline"),
+        )
+        .withColumn("rank_co2_cut", F.rank().over(Window.orderBy(F.col("co2_change_pct").asc())))
+        .select(
+            "iso3", "name", "region", "gdp_change_pct", "co2_change_pct", "co2_pc_change_pct", "co2_end_mt", "status",
+            "rank_co2_cut",
+        )
+    )
+    res.write.mode("overwrite").parquet(f"{root}/gold/decoupling_2000_2019")
+    res.orderBy("rank_co2_cut").coalesce(1).write.mode("overwrite").option("header", True).csv(
+        f"{root}/gold/decoupling_2000_2019_csv"
+    )
+
+    print("Countries analysed:", res.count())
+    res.groupBy("status").count().orderBy("status").show()
+    print("Absolute decoupling among the 30 largest emitters (end period):")
+    top30 = res.orderBy(F.col("co2_end_mt").desc()).limit(30)
+    top30.where(F.col("status") == "absolute_decoupling").orderBy("co2_change_pct").show(30, truncate=False)
+    return res
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--root", required=True, help="s3a://<bucket>/<prefix> or a local folder")
-    p.add_argument("--stage", choices=["silver", "all"], default="all")
+    p.add_argument("--stage", choices=["silver", "gold", "all"], default="all")
     a = p.parse_args()
     spark = build_spark(a.root)
     t0 = time.time()
@@ -183,6 +250,10 @@ def main():
         t = time.time()
         stage_silver(spark, a.root)
         print(f"[timing] silver {time.time() - t:.1f}s")
+    if a.stage in ("gold", "all"):
+        t = time.time()
+        stage_gold(spark, a.root)
+        print(f"[timing] gold {time.time() - t:.1f}s")
     print(f"[timing] total {time.time() - t0:.1f}s  spark={spark.version}")
     spark.stop()
 
