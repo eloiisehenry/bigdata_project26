@@ -1,8 +1,8 @@
 # CO₂ / GDP decoupling (2000-2019): Big Data project
 
 ## Authors
-- NOM1 Prénom1
-- NOM2 Prénom2
+- HENRY Éloïse
+- SAYAH Saïfeddine
 
 ## Prerequisites
 - Onyxia account; service **vscode-pyspark** (limits `cpu: 4000m`, `memory: 4000Mi`). The service provides Spark 3.5 with `hadoop-aws`, the `aws` CLI and the S3 credentials (`AWS_*` variables).
