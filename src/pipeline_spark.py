@@ -93,6 +93,9 @@ def stage_silver(spark, root):
         .select("iso3", norm_name(F.col("n")).alias("key"))
         .dropDuplicates(["key"])
     )
+    manual = read_csv(spark, f"{raw}/ref/country_name_map.csv").select(
+        norm_name(F.col("co2_country")).alias("key"), F.col("iso3").alias("iso3_manual")
+    )
 
     # ---------- World Bank GDP and population ----------
     iso_list = countries.select("iso3")
@@ -139,11 +142,14 @@ def stage_silver(spark, root):
     dq["co2_null_total"] = co2.where(F.col("total_ktc").isNull()).count()
     co2 = co2.where(F.col("total_ktc").isNotNull()).withColumn("key", norm_name(F.col("co2_country")))
     co2 = (
-        co2.join(lookup, "key", "left")
+        co2.join(manual, "key", "left")
+        .join(lookup, "key", "left")
+        .withColumn("iso3", F.coalesce("iso3_manual", "iso3"))
     )
     unmatched = co2.where(F.col("iso3").isNull())
     dq["co2_rows_unmatched"] = unmatched.count()
     dq["co2_names_unmatched"] = sorted(r[0] for r in unmatched.select("co2_country").distinct().collect())
+    dq["co2_names_matched_manually"] = co2.where(F.col("iso3_manual").isNotNull()).select("co2_country").distinct().count()
     co2 = co2.where(F.col("iso3").isNotNull())
     # several source names can map to the same ISO3 in the same year (e.g. country renamed/split)
     n_before = co2.count()

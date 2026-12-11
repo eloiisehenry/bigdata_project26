@@ -1,0 +1,17 @@
+co2_country,iso3,comment
+COTE D IVOIRE,CIV,apostrophe removed in source
+CURACAO,CUW,cedilla removed in source
+FAEROE ISLANDS,FRO,old spelling
+HONG KONG SPECIAL ADMINSTRATIVE REGION OF CHINA,HKG,typo ADMINSTRATIVE in source
+MACAU SPECIAL ADMINSTRATIVE REGION OF CHINA,MAC,typo ADMINSTRATIVE in source
+KOSOVO,XKX,not ISO 3166 - World Bank code
+LIBYAN ARAB JAMAHIRIYAH,LBY,former official name
+MACEDONIA,MKD,renamed North Macedonia in 2019
+OCCUPIED PALESTINIAN TERRITORY,PSE,different naming
+REUNION,REU,accent removed in source
+ST. KITTS-NEVIS,KNA,abbreviation
+SWAZILAND,SWZ,renamed Eswatini in 2018
+TURKEY,TUR,renamed Turkiye
+UNITED KINGDOM,GBR,short name not in ISO lookup columns
+REPUBLIC OF SUDAN,SDN,post-2011 Sudan (merged with SUDAN rows)
+"BONAIRE, SAINT EUSTATIUS, AND SABA",BES,no World Bank GDP
